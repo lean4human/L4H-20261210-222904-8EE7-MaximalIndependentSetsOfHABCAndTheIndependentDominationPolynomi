@@ -24,6 +24,30 @@
           "value": "它对所有参数描述了极大独立集,说明这些图不是 well-covered,并重新证明了关于独立控制多项式的一个结论。\n\n利用独立集的四族结构,验证任一独立集都可扩充为所列四个集合之一,且它们两两互不包含。大小生成函数及素数三元组的单峰与对数凹性结论即由这四个指数读出。"
         }
       },
+      "review": {
+        "boundary_cases": "Coincident exponents are counted with multiplicity in the general formula (e.g. (1,1,1): D=4x^3).",
+        "correspondence": {
+          "conclusion": "The maximal independent sets are exactly the all-pair-support set and the three full singleton stars; D(H(a,b,c),x)=x^A+x^{U_1}+x^{U_2}+x^{U_3}; for primes p<q<r, D is not unimodal and its coefficient sequence is weakly log-concave exactly when |c-ab| != 2.",
+          "correspondence": "`IsMaxIndep` (independent, and every independent superset equals it) is the standard notion of a maximal independent set. The all-pair-support set `{x | x.1.1.card = 2}` and the stars `{x | i ∈ x.1.1}` are exactly the four sets the source describes. The characterisation is an iff over all `Set`s, as 'exactly' requires. The coefficient formula sums four indicators at A, U_1=a+(ab+ac), U_2=b+(ab+bc), U_3=c+(ac+bc), which is faithful to D=x^A+x^{U_1}+x^{U_2}+x^{U_3} with coincident exponents adding. The prime clause states non-unimodality as the negation of the c1 unimodality predicate. It also states weak log-concavity over all ℕ indices, which keeps the internal zeros as the source requires, and makes it equivalent to |c-ab|≠2 computed in ℤ, so there is no truncation. The example (2,3,5) has support {7,12,14,16}, which confirms that the statement is not trivially true.",
+          "definitions": "H(a,b,c), A, U_i as in c1 (U_1=a+ab+ac, U_2=b+ab+bc, U_3=c+ac+bc). A maximal independent set is an independent set not properly contained in another independent set. The all-pair-support set is the union of the classes V_S with |S|=2; the full singleton star of i is the set of all vertices whose support contains i. D(H,x)=sum_k d_k x^k, d_k the number of maximal independent sets of size k. Unimodality and weak log-concavity of (d_k)_{k>=0} as in c1, internal zeros retained.",
+          "hypotheses": "1<=a<=b<=c integers; primes p<q<r for the last two assertions.",
+          "reviewer": "site-review-xr_8KsGQ_kuNlJzdXCw1nWHSPuZ0ZL6PW84Yxh8tC64",
+          "scope": "Original curated target direct-560c65a2ac9fc200e332bda2 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For positive integers $a\\le b\\le c$, with $U_1=a+ab+ac$, $U_2=b+ab+bc$, $U_3=c+ac+bc$, $A=ab+ac+bc$, the maximal independent sets of $H(a,b,c)$ are exactly the all-pair-support set (union of the classes $V_S$ with $|S|=2$) and the three full singleton stars (all vertices whose support contains $i$, $i=1,2,3$). Hence $D(H,x)=\\sum_k d_kx^k=x^A+x^{U_1}+x^{U_2}+x^{U_3}$, where $d_k$ counts maximal independent sets of size $k$ (coincident exponents add). For primes $p<q<r$ with $(a,b,c)=(p-1,q-1,r-1)$, $D$ is not unimodal, and $(d_k)$ (internal zeros retained) is weakly log-concave exactly when $|c-ab|\\ne2$."
+        },
+        "dependencies": "The four-family structure of independent sets (Section 2).",
+        "domains": "a,b,c positive integers; vertex subsets of H(a,b,c); p,q,r primes.",
+        "evidence": {
+          "audit_sha256": "dfea64837d5b4ca428379de845886b2e7fdef329f9b72f09491402cebc62383b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "057e22382c4872453ec9f6c0709e40a2d9e62f2fd503590a6955fca23f08bc44"
+        },
+        "nonvacuity": "Any positive triple; prime instances (2,3,5) (|c-ab|=2, not weakly log-concave) and (2,3,7) (|c-ab|=4).",
+        "preparer": "site-publication-ff13437680ccce2fa105f83fa32dcf838d6aa00b",
+        "reviewer": "site-review-xr_8KsGQ_kuNlJzdXCw1nWHSPuZ0ZL6PW84Yxh8tC64",
+        "source_sha256": "d0d161e952a7924b63c3e59be9884c1733bb0b46159ccbbc922f0a4c4660d04a",
+        "target_digest": "b260d8c8200df614dd960fa751f5bf97f70be2e724561f08dccc076aac23ce88"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "ff13437680ccce2fa105f83fa32dcf838d6aa00b",
         "sha256": "d0d161e952a7924b63c3e59be9884c1733bb0b46159ccbbc922f0a4c4660d04a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b260d8c8200df614dd960fa751f5bf97f70be2e724561f08dccc076aac23ce88"
     }
   }

@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $a\\le b\\le c$, with $U_1=a+ab+ac$, $U_2=b+ab+bc$, $U_3=c+ac+bc$, $A=ab+ac+bc$, the maximal independent sets of $H(a,b,c)$ are exactly the all-pair-support set (union of the classes $V_S$ with $|S|=2$) and the three full singleton stars (all vertices whose support contains $i$, $i=1,2,3$). Hence $D(H,x)=\\sum_k d_kx^k=x^A+x^{U_1}+x^{U_2}+x^{U_3}$, where $d_k$ counts maximal independent sets of size $k$ (coincident exponents add). For primes $p<q<r$ with $(a,b,c)=(p-1,q-1,r-1)$, $D$ is not unimodal, and $(d_k)$ (internal zeros retained) is weakly log-concave exactly when $|c-ab|\\ne2$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-! Support graph `H(a,b,c)` of note.tex, Section 1: six disjoint independent\nvertex classes `V_S`, `S` ranging over the nonempty proper subsets of `{1,2,3}`\n(here `Fin 3`), with `|V_S| = ∏_{i ∈ S} param i`; two vertices are adjacent\nexactly when the indices of their classes are disjoint. -/\n\n/-- The class-size parameters `(a, b, c)` indexed by `Fin 3`. -/\ndef ZDParam (a b c : ℕ) : Fin 3 → ℕ := ![a, b, c]\n\n/-- Supports: nonempty proper subsets of `{1,2,3}`. -/\nabbrev ZDSupp := {S : Finset (Fin 3) // S.Nonempty ∧ S ≠ Finset.univ}\n\n/-- Vertex set of `H(a,b,c)`. -/\nabbrev ZDV (a b c : ℕ) := Σ S : ZDSupp, Fin (∏ i ∈ S.1, ZDParam a b c i)\n\n/-- The graph `H(a,b,c)`. -/\ndef ZDH (a b c : ℕ) : SimpleGraph (ZDV a b c) where\n  Adj u v := Disjoint u.1.1 v.1.1\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨fun u h => u.1.2.1.ne_empty (Finset.disjoint_self_iff_empty _ |>.mp h)⟩\n\n/-- Maximal independent set: independent and not properly contained in any\nindependent set. -/\ndef IsMaxIndep {V : Type} (G : SimpleGraph V) (t : Set V) : Prop :=\n  G.IsIndepSet t ∧ ∀ u : Set V, G.IsIndepSet u → t ⊆ u → u = t\n\n/-- `d_k`: number of maximal independent sets of size `k`, i.e. the\ncoefficients of the size-generating polynomial `D(G,x)`. -/\nnoncomputable def maxIndepCount {V : Type} (G : SimpleGraph V) (k : ℕ) : ℕ :=\n  Nat.card {t : Finset V // t.card = k ∧ IsMaxIndep G (t : Set V)}\n\n/-- Corollary (cor:domination). -/\ndef wishpool_target_prop : Prop :=\n  (∀ a b c : ℕ, 1 ≤ a → a ≤ b → b ≤ c →\n    (∀ t : Set (ZDV a b c), IsMaxIndep (ZDH a b c) t ↔\n      (t = {x | x.1.1.card = 2} ∨ ∃ i : Fin 3, t = {x | i ∈ x.1.1})) ∧\n    (∀ k : ℕ, maxIndepCount (ZDH a b c) k =\n      (if k = a * b + a * c + b * c then 1 else 0) +\n      (if k = a + (a * b + a * c) then 1 else 0) +\n      (if k = b + (a * b + b * c) then 1 else 0) +\n      (if k = c + (a * c + b * c) then 1 else 0))) ∧\n  (∀ p q r : ℕ, p.Prime → q.Prime → r.Prime → p < q → q < r →\n    let d : ℕ → ℕ := maxIndepCount (ZDH (p - 1) (q - 1) (r - 1))\n    (¬ ∃ m, (∀ j, j < m → d j ≤ d (j + 1)) ∧ (∀ j, m ≤ j → d (j + 1) ≤ d j)) ∧\n    ((∀ k, 1 ≤ k → d (k - 1) * d (k + 1) ≤ d k ^ 2) ↔\n      |((r : ℤ) - 1) - ((p : ℤ) - 1) * ((q : ℤ) - 1)| ≠ 2))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ff13437680ccce2fa105f83fa32dcf838d6aa00b",
+  "reading": {
+    "en": {
+      "contribution": "Using the four-family structure of independent sets, one checks that any independent set extends to one of the four listed sets and that these are pairwise incomparable. The size generating function and the prime-triple unimodality and log-concavity statements are then read off from the four exponents.",
+      "credit": "Haobo Ma and Wenlin Zhang (this note). The prime-triple assertions are Rather's Proposition 2.5 (arXiv:2401.02559, 2024).",
+      "motivation": "It describes maximal independent sets for all parameters, shows these graphs are not well-covered, and reproves a statement on the independent domination polynomial.",
+      "statement": "For positive integers $a\\le b\\le c$, with $U_1=a+ab+ac$, $U_2=b+ab+bc$, $U_3=c+ac+bc$, $A=ab+ac+bc$, the maximal independent sets of $H(a,b,c)$ are exactly the all-pair-support set (union of the classes $V_S$ with $|S|=2$) and the three full singleton stars (all vertices whose support contains $i$, $i=1,2,3$). Hence $D(H,x)=\\sum_k d_kx^k=x^A+x^{U_1}+x^{U_2}+x^{U_3}$, where $d_k$ counts maximal independent sets of size $k$ (coincident exponents add). For primes $p<q<r$ with $(a,b,c)=(p-1,q-1,r-1)$, $D$ is not unimodal, and $(d_k)$ (internal zeros retained) is weakly log-concave exactly when $|c-ab|\\ne2$.",
+      "title": "Maximal independent sets of H(a,b,c) and the independent domination polynomial"
+    },
+    "zh": {
+      "contribution": "利用独立集的四族结构,验证任一独立集都可扩充为所列四个集合之一,且它们两两互不包含。大小生成函数及素数三元组的单峰与对数凹性结论即由这四个指数读出。",
+      "credit": "Haobo Ma 与 Wenlin Zhang(本文)。素数三元组的断言是 Rather 的命题 2.5(arXiv:2401.02559,2024)。",
+      "motivation": "它对所有参数描述了极大独立集,说明这些图不是 well-covered,并重新证明了关于独立控制多项式的一个结论。",
+      "statement": "对正整数 $a\\le b\\le c$,令 $U_1=a+ab+ac$,$U_2=b+ab+bc$,$U_3=c+ac+bc$,$A=ab+ac+bc$。则 $H(a,b,c)$ 的极大独立集恰为全对支撑集(所有 $|S|=2$ 的类 $V_S$ 之并)以及三个完整单点星(支撑含 $i$ 的全部顶点,$i=1,2,3$)。因此 $D(H,x)=\\sum_k d_kx^k=x^A+x^{U_1}+x^{U_2}+x^{U_3}$,其中 $d_k$ 为大小为 $k$ 的极大独立集个数(指数相同则相加)。对素数 $p<q<r$、$(a,b,c)=(p-1,q-1,r-1)$,$D$ 不单峰,且 $(d_k)$(保留内部的零)弱对数凹当且仅当 $|c-ab|\\ne2$。",
+      "title": "H(a,b,c) 的极大独立集与独立控制多项式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-222904-8EE7-MaximalIndependentSetsOfHABCAndTheIndependentDominationPolynomi",
+  "review_scope": {
+    "boundary_cases": "Coincident exponents are counted with multiplicity in the general formula (e.g. (1,1,1): D=4x^3).",
+    "correspondence": {
+      "conclusion": "The maximal independent sets are exactly the all-pair-support set and the three full singleton stars; D(H(a,b,c),x)=x^A+x^{U_1}+x^{U_2}+x^{U_3}; for primes p<q<r, D is not unimodal and its coefficient sequence is weakly log-concave exactly when |c-ab| != 2.",
+      "correspondence": "`IsMaxIndep` (independent, and every independent superset equals it) is the standard notion of a maximal independent set. The all-pair-support set `{x | x.1.1.card = 2}` and the stars `{x | i ∈ x.1.1}` are exactly the four sets the source describes. The characterisation is an iff over all `Set`s, as 'exactly' requires. The coefficient formula sums four indicators at A, U_1=a+(ab+ac), U_2=b+(ab+bc), U_3=c+(ac+bc), which is faithful to D=x^A+x^{U_1}+x^{U_2}+x^{U_3} with coincident exponents adding. The prime clause states non-unimodality as the negation of the c1 unimodality predicate. It also states weak log-concavity over all ℕ indices, which keeps the internal zeros as the source requires, and makes it equivalent to |c-ab|≠2 computed in ℤ, so there is no truncation. The example (2,3,5) has support {7,12,14,16}, which confirms that the statement is not trivially true.",
+      "definitions": "H(a,b,c), A, U_i as in c1 (U_1=a+ab+ac, U_2=b+ab+bc, U_3=c+ac+bc). A maximal independent set is an independent set not properly contained in another independent set. The all-pair-support set is the union of the classes V_S with |S|=2; the full singleton star of i is the set of all vertices whose support contains i. D(H,x)=sum_k d_k x^k, d_k the number of maximal independent sets of size k. Unimodality and weak log-concavity of (d_k)_{k>=0} as in c1, internal zeros retained.",
+      "hypotheses": "1<=a<=b<=c integers; primes p<q<r for the last two assertions.",
+      "reviewer": "site-review-xr_8KsGQ_kuNlJzdXCw1nWHSPuZ0ZL6PW84Yxh8tC64",
+      "scope": "Original curated target direct-560c65a2ac9fc200e332bda2 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For positive integers $a\\le b\\le c$, with $U_1=a+ab+ac$, $U_2=b+ab+bc$, $U_3=c+ac+bc$, $A=ab+ac+bc$, the maximal independent sets of $H(a,b,c)$ are exactly the all-pair-support set (union of the classes $V_S$ with $|S|=2$) and the three full singleton stars (all vertices whose support contains $i$, $i=1,2,3$). Hence $D(H,x)=\\sum_k d_kx^k=x^A+x^{U_1}+x^{U_2}+x^{U_3}$, where $d_k$ counts maximal independent sets of size $k$ (coincident exponents add). For primes $p<q<r$ with $(a,b,c)=(p-1,q-1,r-1)$, $D$ is not unimodal, and $(d_k)$ (internal zeros retained) is weakly log-concave exactly when $|c-ab|\\ne2$."
+    },
+    "dependencies": "The four-family structure of independent sets (Section 2).",
+    "domains": "a,b,c positive integers; vertex subsets of H(a,b,c); p,q,r primes.",
+    "nonvacuity": "Any positive triple; prime instances (2,3,5) (|c-ab|=2, not weakly log-concave) and (2,3,7) (|c-ab|=4).",
+    "preparer": "site-publication-ff13437680ccce2fa105f83fa32dcf838d6aa00b",
+    "reviewer": "site-review-xr_8KsGQ_kuNlJzdXCw1nWHSPuZ0ZL6PW84Yxh8tC64",
+    "source_sha256": "d0d161e952a7924b63c3e59be9884c1733bb0b46159ccbbc922f0a4c4660d04a",
+    "target_digest": "b260d8c8200df614dd960fa751f5bf97f70be2e724561f08dccc076aac23ce88"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 401–409",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang (this note). The prime-triple assertions are Rather's Proposition 2.5 (arXiv:2401.02559, 2024).",
+    "revision": "ff13437680ccce2fa105f83fa32dcf838d6aa00b",
+    "sha256": "d0d161e952a7924b63c3e59be9884c1733bb0b46159ccbbc922f0a4c4660d04a"
+  },
+  "source_digest": "d0d161e952a7924b63c3e59be9884c1733bb0b46159ccbbc922f0a4c4660d04a",
+  "sources": {
+    "README.md": {
+      "sha256": "d0d161e952a7924b63c3e59be9884c1733bb0b46159ccbbc922f0a4c4660d04a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-! Support graph `H(a,b,c)` of note.tex, Section 1: six disjoint independent\nvertex classes `V_S`, `S` ranging over the nonempty proper subsets of `{1,2,3}`\n(here `Fin 3`), with `|V_S| = ∏_{i ∈ S} param i`; two vertices are adjacent\nexactly when the indices of their classes are disjoint. -/\n\n/-- The class-size parameters `(a, b, c)` indexed by `Fin 3`. -/\ndef ZDParam (a b c : ℕ) : Fin 3 → ℕ := ![a, b, c]\n\n/-- Supports: nonempty proper subsets of `{1,2,3}`. -/\nabbrev ZDSupp := {S : Finset (Fin 3) // S.Nonempty ∧ S ≠ Finset.univ}\n\n/-- Vertex set of `H(a,b,c)`. -/\nabbrev ZDV (a b c : ℕ) := Σ S : ZDSupp, Fin (∏ i ∈ S.1, ZDParam a b c i)\n\n/-- The graph `H(a,b,c)`. -/\ndef ZDH (a b c : ℕ) : SimpleGraph (ZDV a b c) where\n  Adj u v := Disjoint u.1.1 v.1.1\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨fun u h => u.1.2.1.ne_empty (Finset.disjoint_self_iff_empty _ |>.mp h)⟩\n\n/-- Maximal independent set: independent and not properly contained in any\nindependent set. -/\ndef IsMaxIndep {V : Type} (G : SimpleGraph V) (t : Set V) : Prop :=\n  G.IsIndepSet t ∧ ∀ u : Set V, G.IsIndepSet u → t ⊆ u → u = t\n\n/-- `d_k`: number of maximal independent sets of size `k`, i.e. the\ncoefficients of the size-generating polynomial `D(G,x)`. -/\nnoncomputable def maxIndepCount {V : Type} (G : SimpleGraph V) (k : ℕ) : ℕ :=\n  Nat.card {t : Finset V // t.card = k ∧ IsMaxIndep G (t : Set V)}\n\n/-- Corollary (cor:domination). -/\ndef wishpool_target_prop : Prop :=\n  (∀ a b c : ℕ, 1 ≤ a → a ≤ b → b ≤ c →\n    (∀ t : Set (ZDV a b c), IsMaxIndep (ZDH a b c) t ↔\n      (t = {x | x.1.1.card = 2} ∨ ∃ i : Fin 3, t = {x | i ∈ x.1.1})) ∧\n    (∀ k : ℕ, maxIndepCount (ZDH a b c) k =\n      (if k = a * b + a * c + b * c then 1 else 0) +\n      (if k = a + (a * b + a * c) then 1 else 0) +\n      (if k = b + (a * b + b * c) then 1 else 0) +\n      (if k = c + (a * c + b * c) then 1 else 0))) ∧\n  (∀ p q r : ℕ, p.Prime → q.Prime → r.Prime → p < q → q < r →\n    let d : ℕ → ℕ := maxIndepCount (ZDH (p - 1) (q - 1) (r - 1))\n    (¬ ∃ m, (∀ j, j < m → d j ≤ d (j + 1)) ∧ (∀ j, m ≤ j → d (j + 1) ≤ d j)) ∧\n    ((∀ k, 1 ≤ k → d (k - 1) * d (k + 1) ≤ d k ^ 2) ↔\n      |((r : ℤ) - 1) - ((p : ℤ) - 1) * ((q : ℤ) - 1)| ≠ 2))\n",
+    "state": "preparing",
+    "target_digest": "b260d8c8200df614dd960fa751f5bf97f70be2e724561f08dccc076aac23ce88"
+  },
+  "target_id": "proposition"
+}
