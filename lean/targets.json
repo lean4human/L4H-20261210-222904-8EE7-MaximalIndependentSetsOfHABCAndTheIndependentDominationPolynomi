@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-222904-8EE7-MaximalIndependentSetsOfHABCAndTheIndependentDominationPolynomi",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $a\\le b\\le c$, with $U_1=a+ab+ac$, $U_2=b+ab+bc$, $U_3=c+ac+bc$, $A=ab+ac+bc$, the maximal independent sets of $H(a,b,c)$ are exactly the all-pair-support set (union of the classes $V_S$ with $|S|=2$) and the three full singleton stars (all vertices whose support contains $i$, $i=1,2,3$). Hence $D(H,x)=\\sum_k d_kx^k=x^A+x^{U_1}+x^{U_2}+x^{U_3}$, where $d_k$ counts maximal independent sets of size $k$ (coincident exponents add). For primes $p<q<r$ with $(a,b,c)=(p-1,q-1,r-1)$, $D$ is not unimodal, and $(d_k)$ (internal zeros retained) is weakly log-concave exactly when $|c-ab|\\ne2$.",
+          "title": "Maximal independent sets of H(a,b,c) and the independent domination polynomial",
+          "value": "It describes maximal independent sets for all parameters, shows these graphs are not well-covered, and reproves a statement on the independent domination polynomial.\n\nUsing the four-family structure of independent sets, one checks that any independent set extends to one of the four listed sets and that these are pairwise incomparable. The size generating function and the prime-triple unimodality and log-concavity statements are then read off from the four exponents."
+        },
+        "zh": {
+          "statement": "对正整数 $a\\le b\\le c$,令 $U_1=a+ab+ac$,$U_2=b+ab+bc$,$U_3=c+ac+bc$,$A=ab+ac+bc$。则 $H(a,b,c)$ 的极大独立集恰为全对支撑集(所有 $|S|=2$ 的类 $V_S$ 之并)以及三个完整单点星(支撑含 $i$ 的全部顶点,$i=1,2,3$)。因此 $D(H,x)=\\sum_k d_kx^k=x^A+x^{U_1}+x^{U_2}+x^{U_3}$,其中 $d_k$ 为大小为 $k$ 的极大独立集个数(指数相同则相加)。对素数 $p<q<r$、$(a,b,c)=(p-1,q-1,r-1)$,$D$ 不单峰,且 $(d_k)$(保留内部的零)弱对数凹当且仅当 $|c-ab|\\ne2$。",
+          "title": "H(a,b,c) 的极大独立集与独立控制多项式",
+          "value": "它对所有参数描述了极大独立集,说明这些图不是 well-covered,并重新证明了关于独立控制多项式的一个结论。\n\n利用独立集的四族结构,验证任一独立集都可扩充为所列四个集合之一,且它们两两互不包含。大小生成函数及素数三元组的单峰与对数凹性结论即由这四个指数读出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 401–409",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang (this note). The prime-triple assertions are Rather's Proposition 2.5 (arXiv:2401.02559, 2024).",
+        "revision": "ff13437680ccce2fa105f83fa32dcf838d6aa00b",
+        "sha256": "d0d161e952a7924b63c3e59be9884c1733bb0b46159ccbbc922f0a4c4660d04a"
+      },
+      "state": "preparing",
+      "target_digest": "b260d8c8200df614dd960fa751f5bf97f70be2e724561f08dccc076aac23ce88"
+    }
+  }
 }
